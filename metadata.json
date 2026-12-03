@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Web",
+  "description": "Personal portfolio and web design startup site for Jaijeet Satyam, founder of Nexus Web — simple, affordable, mobile-friendly websites that grow step by step.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

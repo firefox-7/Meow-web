@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#9DBFD9" />
+    <title>Meow Web | Affordable Websites by Jaijeet Satyam</title>
+    <meta
+      name="description"
+      content="Meow Web by Jaijeet Satyam. Simple, affordable, mobile-friendly websites for small businesses. Start small, pay per page, and grow step by step."
+    />
+    <link rel="canonical" href="https://meowweb.in/" />
+
+    <!-- Favicon & Apple Touch Icon using theme-aware Meow Web pixel-art cat logos -->
+    <link
+      id="favicon"
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/file_00000000aab8821195b00035d14979a1_93a61080.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/aistudio/file_00000000aab8821195b00035d14979a1_93a61080.png"
+    />
+
+    <!-- Set theme and favicon before first paint to prevent flash -->
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = window.localStorage.getItem('meow-theme');
+          if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            theme = 'dark';
+          }
+        }
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.classList.toggle('dark', theme === 'dark');
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#1B1D22' : '#9DBFD9');
+        }
+        var favicon = document.getElementById('favicon');
+        if (favicon) {
+          favicon.setAttribute(
+            'href',
+            theme === 'dark'
+              ? '/assets/aistudio/file_00000000eb2082118be7c80d0ce15bba_fe19d801.png'
+              : '/assets/aistudio/file_00000000aab8821195b00035d14979a1_93a61080.png',
+          );
+        }
+      })();
+    </script>
+
+    <!-- Preload Hero Images (mobile portrait & desktop widescreen) -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero.webp"
+      type="image/webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-desktop.webp"
+      type="image/webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meow Web" />
+    <meta
+      property="og:title"
+      content="Meow Web | Affordable Websites by Jaijeet Satyam"
+    />
+    <meta
+      property="og:description"
+      content="Simple, affordable, mobile-friendly websites for small businesses. Start small, pay per page, and grow step by step."
+    />
+    <meta property="og:image" content="/images/hero.webp" />
+    <meta
+      property="og:image:alt"
+      content="Pixel-art meadow with a laptop and notebook on the grass, a big tree and a city skyline in the distance"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Meow Web | Affordable Websites by Jaijeet Satyam"
+    />
+    <meta
+      name="twitter:description"
+      content="Simple, affordable, mobile-friendly websites for small businesses. Start small, pay per page, and grow step by step."
+    />
+    <meta name="twitter:image" content="/images/hero.webp" />
+
+    <!-- Fonts: Manrope (body & headings) + Silkscreen (tiny pixel labels & badges) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Person + ProfessionalService (no prices) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#jaijeet-satyam",
+            "name": "Jaijeet Satyam",
+            "jobTitle": "Web Developer & Founder of Meow Web",
+            "email": "mailto:jaijeetsatyam12@gmail.com",
+            "telephone": "+917634090267",
+            "sameAs": ["https://instagram.com/gaon.oldways"]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "#meow-web",
+            "name": "Meow Web",
+            "description": "Simple, affordable, mobile-friendly websites for small businesses that start small and grow step by step.",
+            "founder": {
+              "@id": "#jaijeet-satyam"
+            },
+            "email": "mailto:jaijeetsatyam12@gmail.com",
+            "telephone": "+917634090267",
+            "sameAs": ["https://instagram.com/gaon.oldways"]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
